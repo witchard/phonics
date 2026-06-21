@@ -4,6 +4,11 @@ diagEl.textContent = "Loading...";
 var SpeechRecognition = SpeechRecognition || webkitSpeechRecognition;
 var SpeechRecognitionEvent =
   SpeechRecognitionEvent || webkitSpeechRecognitionEvent;
+
+var wordfails = {
+  "i": "eye",
+  "our": "hour",
+}
 var words = [
   "find",
   "kind",
@@ -79,6 +84,7 @@ let currentWord = "";
 
 startBtn.onclick = function() {
   currentWord = words[Math.floor(Math.random() * words.length)];
+  bg.style.backgroundColor = "white";
   wordEl.textContent = currentWord;
   diagEl.textContent = "Listening...";
   speak("Say the word."); // Note, if we don't do this then for some reason speech won't work later when using iOS!
@@ -86,9 +92,9 @@ startBtn.onclick = function() {
 };
 
 recognition.onresult = function(event) {
-  const gotWord = event.results[0][0].transcript.trim().toLowerCase();
-  if (gotWord == "our") {
-    gotWord = "hour";
+  let gotWord = event.results[0][0].transcript.trim().toLowerCase();
+  if (gotWord in wordfails) {
+    gotWord = wordfails[gotWord];
   }
   if (gotWord == currentWord) {
     diagEl.textContent = "I heard: " + gotWord + ". Well done!";
